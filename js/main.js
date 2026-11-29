@@ -249,4 +249,186 @@
   };
 
   document.querySelectorAll("[data-shot-gallery]").forEach(initShotGallery);
+
+  const initMmvInstall = () => {
+    const installButton = document.getElementById("mmv-install-app");
+    const modal = document.getElementById("mmv-install-modal");
+    const status = document.getElementById("mmv-install-status");
+    const dialog = modal ? modal.querySelector(".mmv-install-modal__dialog") : null;
+    const panels = modal
+      ? {
+          ios: modal.querySelector('[data-install-panel="ios"]'),
+          unavailable: modal.querySelector('[data-install-panel="unavailable"]'),
+          installed: modal.querySelector('[data-install-panel="installed"]'),
+        }
+      : {};
+    const openAppLink = modal ? modal.querySelector("[data-install-open-app]") : null;
+
+    if (!installButton || !modal || !dialog) return;
+
+    const pwaUrl = installButton.getAttribute("href") || "https://mmv-37f.pages.dev/";
+    let deferredPrompt = null;
+    let previousFocus = null;
+
+    const isIos = () => {
+      const ua = window.navigator.userAgent || "";
+      const iOSDevice = /iPad|iPhone|iPod/i.test(ua);
+      const iPadOs = window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1;
+      return iOSDevice || iPadOs;
+    };
+
+    const isStandalone = () =>
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.matchMedia("(display-mode: minimal-ui)").matches ||
+      window.navigator.standalone === true;
+
+    const setStatus = (message) => {
+      if (!status) return;
+      if (!message) {
+        status.hidden = true;
+        status.textContent = "";
+        return;
+      }
+      status.hidden = false;
+      status.textContent = message;
+    };
+
+    const showPanel = (name) => {
+      Object.entries(panels).forEach(([key, panel]) => {
+        if (!panel) return;
+        panel.hidden = key !== name;
+      });
+      if (openAppLink) {
+        openAppLink.hidden = name === "installed";
+      }
+    };
+
+    const markInstalled = () => {
+      deferredPrompt = null;
+      installButton.setAttribute("aria-disabled", "true");
+      installButton.setAttribute("tabindex", "-1");
+      installButton.textContent = "App Installed";
+      setStatus("My Memory Verse is already installed on this device.");
+    };
+
+    const closeModal = () => {
+      if (modal.hidden) return;
+      modal.hidden = true;
+      document.body.style.removeProperty("overflow");
+      if (previousFocus && typeof previousFocus.focus === "function") {
+        previousFocus.focus();
+      }
+      previousFocus = null;
+    };
+
+    const openModal = (panel) => {
+      showPanel(panel);
+      previousFocus = document.activeElement;
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      dialog.focus();
+    };
+
+    const getFocusable = () =>
+      Array.from(
+        dialog.querySelectorAll(
+          'a[href]:not([hidden]), button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((el) => !el.closest("[hidden]"));
+
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      deferredPrompt = event;
+      installButton.removeAttribute("aria-disabled");
+      installButton.removeAttribute("tabindex");
+      installButton.textContent = "Install App";
+      setStatus("");
+    });
+
+    window.addEventListener("appinstalled", () => {
+      markInstalled();
+      closeModal();
+    });
+
+    if (isStandalone()) {
+      markInstalled();
+    }
+
+    installButton.addEventListener("click", async (event) => {
+      if (installButton.getAttribute("aria-disabled") === "true") {
+        event.preventDefault();
+        return;
+      }
+
+      if (isStandalone()) {
+        event.preventDefault();
+        openModal("installed");
+        return;
+      }
+
+      if (isIos()) {
+        event.preventDefault();
+        openModal("ios");
+        return;
+      }
+
+      if (deferredPrompt) {
+        event.preventDefault();
+        try {
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+        } catch (_error) {
+          openModal("unavailable");
+        }
+        deferredPrompt = null;
+        return;
+      }
+
+      event.preventDefault();
+      openModal("unavailable");
+    });
+
+    modal.addEventListener("click", (event) => {
+      if (event.target.closest("[data-mmv-install-dismiss]")) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (modal.hidden) return;
+
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeModal();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const focusable = getFocusable();
+      if (focusable.length === 0) {
+        event.preventDefault();
+        dialog.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+
+      if (event.shiftKey && (active === first || active === dialog)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && active === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
+    if (openAppLink) {
+      openAppLink.setAttribute("href", pwaUrl);
+    }
+  };
+
+  initMmvInstall();
 })();

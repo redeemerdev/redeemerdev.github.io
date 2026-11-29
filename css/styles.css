@@ -2656,6 +2656,118 @@ body.mmv-page .mmv-publisher {
   font-weight: 500;
 }
 
+body.mmv-page .mmv-app-access-label {
+  margin: 22px 0 10px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+body.mmv-page .mmv-app-access {
+  margin-top: 0;
+}
+
+body.mmv-page .mmv-install-status {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  max-width: 34rem;
+}
+
+body.mmv-page .mmv-install-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+body.mmv-page .mmv-install-modal[hidden] {
+  display: none;
+}
+
+body.mmv-page .mmv-install-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 6, 10, 0.72);
+}
+
+body.mmv-page .mmv-install-modal__dialog {
+  position: relative;
+  width: min(420px, 100%);
+  padding: 28px 24px 24px;
+  border-radius: 20px;
+  background: #2a2a2e;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  color: var(--text);
+}
+
+body.mmv-page .mmv-install-modal__dialog:focus {
+  outline: none;
+}
+
+body.mmv-page .mmv-install-modal__dialog:focus-visible {
+  outline: 2px solid var(--mmv-accent);
+  outline-offset: 3px;
+}
+
+body.mmv-page .mmv-install-modal__close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+body.mmv-page .mmv-install-modal__close:hover,
+body.mmv-page .mmv-install-modal__close:focus-visible {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+body.mmv-page .mmv-install-modal h2 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--mmv-accent);
+  margin-bottom: 12px;
+  padding-right: 28px;
+}
+
+body.mmv-page .mmv-install-modal p {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin-bottom: 14px;
+}
+
+body.mmv-page .mmv-install-steps {
+  list-style: decimal;
+  padding-left: 1.2em;
+  margin: 0 0 18px;
+  color: var(--text);
+  font-size: 0.92rem;
+}
+
+body.mmv-page .mmv-install-steps li {
+  margin-bottom: 8px;
+}
+
+body.mmv-page .mmv-install-modal .button {
+  width: 100%;
+}
+
 body.mmv-page .button-primary {
   background: var(--mmv-accent);
   color: #000;

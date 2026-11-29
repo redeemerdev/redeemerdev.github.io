@@ -119,6 +119,23 @@
           </a>
           <a class="button button-secondary" href="#features">See Features</a>
         </div>
+
+        <p class="mmv-app-access-label">Use it in your browser</p>
+        <div class="buttons mmv-app-access" role="group" aria-label="Web app access">
+          <a class="button button-primary" href="https://mmv-37f.pages.dev/">
+            Open Web App
+          </a>
+          <a
+            class="button button-secondary"
+            id="mmv-install-app"
+            href="https://mmv-37f.pages.dev/"
+            aria-haspopup="dialog"
+            aria-controls="mmv-install-modal"
+          >
+            Install App
+          </a>
+        </div>
+        <p class="mmv-install-status" id="mmv-install-status" hidden></p>
       </div>
 
       <div class="mmv-asset-panel page-hero-asset">
@@ -352,6 +369,59 @@
       </div>
     </div>
   </footer>
+
+  <div
+    class="mmv-install-modal"
+    id="mmv-install-modal"
+    hidden
+  >
+    <div class="mmv-install-modal__backdrop" data-mmv-install-dismiss></div>
+    <div
+      class="mmv-install-modal__dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="mmv-install-title"
+      aria-describedby="mmv-install-copy"
+      tabindex="-1"
+    >
+      <button
+        class="mmv-install-modal__close"
+        type="button"
+        aria-label="Close install instructions"
+        data-mmv-install-dismiss
+      >
+        ×
+      </button>
+      <h2 id="mmv-install-title">Install My Memory Verse</h2>
+      <div id="mmv-install-copy">
+        <div data-install-panel="ios">
+          <p>On iPhone and iPad, add the app from Safari:</p>
+          <ol class="mmv-install-steps">
+            <li>Open the website in Safari.</li>
+            <li>Tap the Share icon.</li>
+            <li>Select &ldquo;Add to Home Screen&rdquo;.</li>
+            <li>Tap Add.</li>
+          </ol>
+        </div>
+        <div data-install-panel="unavailable" hidden>
+          <p>
+            This browser cannot show an install prompt on this page.
+            Open the web app in Chrome or Edge, then use
+            <strong>Install</strong> from the address bar or browser menu.
+          </p>
+        </div>
+        <div data-install-panel="installed" hidden>
+          <p>
+            My Memory Verse is already installed on this device.
+            Open it from your home screen or app list.
+          </p>
+        </div>
+      </div>
+      <a class="button button-primary" href="https://mmv-37f.pages.dev/" data-install-open-app>
+        Open Web App
+      </a>
+    </div>
+  </div>
 
   <script src="js/main.js" defer></script>
 </body>
