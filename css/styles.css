@@ -892,7 +892,8 @@ main {
 }
 
 .app-card.mmv-featured .features {
-  margin-bottom: 22px;
+  margin-top: 22px;
+  margin-bottom: 0;
   gap: 8px;
 }
 
@@ -900,6 +901,38 @@ main {
   font-size: 0.74rem;
   padding: 6px 10px;
   opacity: 0.88;
+}
+
+.app-content h2.promo-title {
+  font-size: clamp(1.85rem, 3.1vw, 2.7rem);
+  max-width: 12em;
+  margin-bottom: 16px;
+}
+
+.scripture-mark {
+  width: 56px;
+  height: 38px;
+  margin-bottom: 16px;
+  color: var(--cyan);
+}
+
+.scripture-mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pwa-note {
+  margin-top: 14px;
+  max-width: 34rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
 }
 
 .app-visual.mmv-showcase,
