@@ -434,6 +434,8 @@
 
     if (openAppLink) {
       openAppLink.setAttribute("href", pwaUrl);
+      openAppLink.setAttribute("target", "_blank");
+      openAppLink.setAttribute("rel", "noopener noreferrer");
     }
   };
 
