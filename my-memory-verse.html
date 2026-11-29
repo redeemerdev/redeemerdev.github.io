@@ -120,22 +120,58 @@
           <a class="button button-secondary" href="#features">See Features</a>
         </div>
 
-        <p class="mmv-app-access-label">Use it in your browser</p>
-        <div class="buttons mmv-app-access" role="group" aria-label="Web app access">
-          <a class="button button-primary" href="https://mmv-37f.pages.dev/">
+        <div class="mmv-web-access">
+          <div class="mmv-web-access__top">
+            <div class="mmv-web-access__mark" aria-hidden="true">
+              <svg viewBox="0 0 48 40" width="42" height="35" focusable="false">
+                <rect x="18" y="12" width="27" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+                <path d="M16 33h31" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                <rect x="3" y="5" width="16" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="1.8" />
+                <circle cx="11" cy="26.5" r="1.1" fill="currentColor" />
+              </svg>
+            </div>
+            <div class="mmv-web-access__copy-wrap">
+              <h2 class="mmv-web-access__title">Start using My Memory Verse</h2>
+              <p class="mmv-web-access__copy">
+                No Android? No problem. Read and memorize Scripture on your phone or computer.
+              </p>
+            </div>
+          </div>
+          <a class="button button-primary mmv-web-access__open" href="https://mmv-37f.pages.dev/">
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">
+              <circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.7" />
+              <path d="M3 10h14M10 3c2.4 2.4 3.6 4.8 3.6 7s-1.2 4.6-3.6 7c-2.4-2.4-3.6-4.8-3.6-7s1.2-4.6 3.6-7z" fill="none" stroke="currentColor" stroke-width="1.5" />
+            </svg>
             Open Web App
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false">
+              <path d="M8 4H4.5A1.5 1.5 0 0 0 3 5.5v10A1.5 1.5 0 0 0 4.5 17h10a1.5 1.5 0 0 0 1.5-1.5V12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              <path d="M11 3h6v6M17 3l-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
           </a>
           <a
-            class="button button-secondary"
+            class="mmv-web-access__install"
             id="mmv-install-app"
             href="https://mmv-37f.pages.dev/"
             aria-haspopup="dialog"
             aria-controls="mmv-install-modal"
           >
-            Install App
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">
+              <path
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M10 3v10m0 0l-4-4m4 4l4-4M4 17h12"
+              />
+            </svg>
+            <span data-install-label>Install on your device</span>
           </a>
+          <p class="mmv-web-access__note">
+            Available installation options depend on your device and browser.
+          </p>
+          <p class="mmv-install-status" id="mmv-install-status" hidden></p>
         </div>
-        <p class="mmv-install-status" id="mmv-install-status" hidden></p>
       </div>
 
       <div class="mmv-asset-panel page-hero-asset">

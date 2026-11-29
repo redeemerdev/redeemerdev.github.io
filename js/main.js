@@ -267,8 +267,15 @@
     if (!installButton || !modal || !dialog) return;
 
     const pwaUrl = installButton.getAttribute("href") || "https://mmv-37f.pages.dev/";
+    const installLabel = installButton.querySelector("[data-install-label]");
+    const installLabelDefault = (installLabel && installLabel.textContent.trim()) || "Install on your device";
     let deferredPrompt = null;
     let previousFocus = null;
+
+    const setInstallLabel = (text) => {
+      if (installLabel) installLabel.textContent = text;
+      else installButton.textContent = text;
+    };
 
     const isIos = () => {
       const ua = window.navigator.userAgent || "";
@@ -307,7 +314,7 @@
       deferredPrompt = null;
       installButton.setAttribute("aria-disabled", "true");
       installButton.setAttribute("tabindex", "-1");
-      installButton.textContent = "App Installed";
+      setInstallLabel("App Installed");
       setStatus("My Memory Verse is already installed on this device.");
     };
 
@@ -341,7 +348,7 @@
       deferredPrompt = event;
       installButton.removeAttribute("aria-disabled");
       installButton.removeAttribute("tabindex");
-      installButton.textContent = "Install App";
+      setInstallLabel(installLabelDefault);
       setStatus("");
     });
 

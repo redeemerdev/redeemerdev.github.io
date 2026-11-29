@@ -2656,23 +2656,124 @@ body.mmv-page .mmv-publisher {
   font-weight: 500;
 }
 
-body.mmv-page .mmv-app-access-label {
-  margin: 22px 0 10px;
-  color: var(--muted);
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+body.mmv-page .mmv-web-access {
+  margin-top: 26px;
+  max-width: 36rem;
+  padding: 18px 16px 16px;
+  border-radius: 18px;
+  background: rgba(42, 42, 46, 0.72);
+  border: 1px solid rgba(161, 161, 170, 0.28);
 }
 
-body.mmv-page .mmv-app-access {
-  margin-top: 0;
+body.mmv-page .mmv-web-access__top {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+body.mmv-page .mmv-web-access__mark {
+  flex-shrink: 0;
+  width: 42px;
+  height: 35px;
+  margin-top: 2px;
+  color: var(--mmv-accent);
+}
+
+body.mmv-page .mmv-web-access__mark svg {
+  display: block;
+}
+
+body.mmv-page .mmv-web-access__copy-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+body.mmv-page .mmv-web-access__title {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0 0 6px;
+  line-height: 1.3;
+}
+
+body.mmv-page .mmv-web-access__copy {
+  max-width: none;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+body.mmv-page .mmv-web-access__open {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+body.mmv-page .mmv-web-access__open:hover {
+  box-shadow: none;
+}
+
+body.mmv-page .mmv-web-access__install {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 4px 8px;
+  color: var(--mmv-accent);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+body.mmv-page .mmv-web-access__install svg {
+  flex-shrink: 0;
+}
+
+body.mmv-page .mmv-web-access__install:hover,
+body.mmv-page .mmv-web-access__install:focus-visible {
+  color: #fff8d0;
+}
+
+body.mmv-page .mmv-web-access__note {
+  max-width: none;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+body.mmv-page .mmv-web-access__install:focus-visible {
+  outline: 2px solid var(--mmv-accent);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+body.mmv-page .mmv-web-access__install[aria-disabled="true"] {
+  opacity: 0.55;
+  pointer-events: none;
+  cursor: not-allowed;
 }
 
 body.mmv-page .mmv-install-status {
-  margin-top: 10px;
+  margin-top: 8px;
+  max-width: none;
   color: var(--muted);
-  font-size: 0.88rem;
-  max-width: 34rem;
+  font-size: 0.84rem;
 }
 
 body.mmv-page .mmv-install-modal {
@@ -2920,6 +3021,19 @@ body.mmv-page .footer-brand .mmv-publisher {
   body.mmv-page .page-hero {
     padding-top: calc(var(--header-h) + 40px);
     gap: 22px;
+  }
+
+  body.mmv-page .mmv-web-access {
+    margin-top: 22px;
+    padding: 16px 14px 14px;
+  }
+
+  body.mmv-page .mmv-web-access__title {
+    font-size: 0.98rem;
+  }
+
+  body.mmv-page .mmv-web-access__copy {
+    font-size: 0.84rem;
   }
 
   body.mmv-legal-page .mmv-legal-heading h1 {
