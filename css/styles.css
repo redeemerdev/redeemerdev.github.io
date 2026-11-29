@@ -201,6 +201,11 @@ ul {
   background: #02050a;
 }
 
+.brand-mark picture,
+.logo-stage picture {
+  display: contents;
+}
+
 .brand-mark img {
   width: 100%;
   height: 100%;

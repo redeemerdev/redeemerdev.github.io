@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://redeemerdev.github.io/sitemap.xml
