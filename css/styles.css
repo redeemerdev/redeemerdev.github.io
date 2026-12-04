@@ -312,6 +312,24 @@ ul {
   transform: scale(0.98);
 }
 
+.nav-links .nav-support {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(25, 217, 255, 0.08);
+}
+
+.nav-links .nav-support svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 @media (min-width: 901px) {
   .nav-links a:not(.nav-cta) {
     position: relative;
@@ -2470,6 +2488,11 @@ main {
     text-align: center;
     margin-top: 4px;
     justify-content: center;
+  }
+
+  .nav-links .nav-support {
+    display: flex;
+    width: 100%;
   }
 
   .brand-name {
