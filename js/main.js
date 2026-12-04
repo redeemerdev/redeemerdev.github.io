@@ -440,4 +440,92 @@
   };
 
   initMmvInstall();
+
+  const initSupportShare = () => {
+    const section = document.getElementById("support");
+    if (!section) return;
+
+    const playUrl = section.getAttribute("data-play-url");
+    const webUrl = section.getAttribute("data-web-url");
+    const feedback = section.querySelector("[data-share-feedback]");
+    const buttons = section.querySelectorAll("[data-share]");
+    if (!playUrl || !webUrl || !feedback || buttons.length === 0) return;
+
+    const title = "My Memory Verse";
+    const shareText = (url) =>
+      `Discover My Memory Verse! A simple tool to help you memorize Scripture and grow in God's Word. Start here: ${url}`;
+
+    let feedbackTimer = 0;
+
+    const showFeedback = (message) => {
+      window.clearTimeout(feedbackTimer);
+      feedback.textContent = "";
+      window.setTimeout(() => {
+        feedback.textContent = message;
+      }, 30);
+      feedbackTimer = window.setTimeout(() => {
+        feedback.textContent = "";
+      }, 4000);
+    };
+
+    const copyText = async (value) => {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(value);
+          return true;
+        } catch (error) {
+          /* fall through to the selection fallback */
+        }
+      }
+
+      const field = document.createElement("textarea");
+      field.value = value;
+      field.setAttribute("readonly", "");
+      field.style.position = "fixed";
+      field.style.top = "0";
+      field.style.left = "-9999px";
+      document.body.appendChild(field);
+      field.select();
+      let copied = false;
+      try {
+        copied = document.execCommand("copy");
+      } catch (error) {
+        copied = false;
+      }
+      field.remove();
+      return copied;
+    };
+
+    const shareTarget = async (kind) => {
+      const text =
+        kind === "both"
+          ? `${shareText(webUrl)}\n\nGoogle Play: ${playUrl}`
+          : shareText(kind === "play" ? playUrl : webUrl);
+      const url = kind === "play" ? playUrl : kind === "web" ? webUrl : "";
+
+      if (navigator.share) {
+        try {
+          const payload = { title, text };
+          if (url) payload.url = url;
+          await navigator.share(payload);
+          return;
+        } catch (error) {
+          if (error && error.name === "AbortError") return;
+        }
+      }
+
+      const copied = await copyText(text);
+      showFeedback(copied ? (kind === "both" ? "Links copied." : "Link copied.") : "Couldn't copy the link.");
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const kind = button.getAttribute("data-share");
+        if (kind !== "both" && kind !== "play" && kind !== "web") return;
+        shareTarget(kind);
+      });
+    });
+  };
+
+  initSupportShare();
 })();

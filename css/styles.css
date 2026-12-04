@@ -2063,21 +2063,79 @@ main {
   margin-bottom: 22px;
 }
 
+.support-panel .support-lead {
+  color: var(--cyan);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  margin-top: 6px;
+}
+
 .support-copy {
   max-width: 40rem;
   margin: 0 auto 28px;
 }
 
-.support-copy p {
+.support-copy p,
+.support-financial p,
+.support-closing p {
   color: var(--muted);
   font-size: 1.02rem;
 }
 
-.support-copy p + p {
+.support-copy p + p,
+.support-financial p + p,
+.support-closing p + p {
   margin-top: 14px;
 }
 
-.support-copy .support-close {
+.support-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.support-share-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.support-feedback {
+  min-height: 1.4em;
+  color: var(--cyan);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.support-financial {
+  max-width: 36rem;
+  margin: 36px auto 0;
+  padding-top: 28px;
+  border-top: 1px solid rgba(25, 217, 255, 0.16);
+}
+
+.support-financial h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.support-financial .button {
+  margin-top: 20px;
+}
+
+.support-closing {
+  max-width: 36rem;
+  margin: 32px auto 0;
+}
+
+.support-closing .support-close {
   color: #c8d4e4;
   font-family: var(--font-display);
   font-weight: 600;
