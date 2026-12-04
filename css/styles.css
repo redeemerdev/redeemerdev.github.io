@@ -2043,6 +2043,93 @@ main {
   margin: 0 auto 28px;
 }
 
+.section.section-support {
+  padding-top: 12px;
+}
+
+.support-panel {
+  text-align: center;
+  padding: 64px 36px;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(0, 163, 255, 0.12), transparent 46%),
+    linear-gradient(145deg, rgba(8, 20, 39, 0.92), rgba(2, 7, 15, 0.96));
+  border: 1px solid rgba(0, 151, 255, 0.28);
+  box-shadow: 0 0 24px rgba(0, 119, 255, 0.08);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.support-panel .section-heading {
+  margin-bottom: 22px;
+}
+
+.support-copy {
+  max-width: 40rem;
+  margin: 0 auto 28px;
+}
+
+.support-copy p {
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+.support-copy p + p {
+  margin-top: 14px;
+}
+
+.support-copy .support-close {
+  color: #c8d4e4;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.support-panel .button svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .support-panel:hover {
+    border-color: rgba(25, 217, 255, 0.45);
+    box-shadow: 0 0 32px rgba(0, 151, 255, 0.2);
+  }
+}
+
+@media (max-width: 760px) {
+  .support-panel {
+    padding: 48px 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .support-panel h2 {
+    font-size: clamp(1.7rem, 8vw, 2.3rem);
+  }
+}
+
+@media (max-width: 375px) {
+  .support-panel .button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 320px) {
+  .support-panel {
+    padding: 36px 14px;
+  }
+
+  .support-panel h2 {
+    font-size: 1.55rem;
+  }
+}
+
 .site-footer {
   position: relative;
   z-index: 1;
