@@ -266,7 +266,7 @@
 
     if (!installButton || !modal || !dialog) return;
 
-    const pwaUrl = installButton.getAttribute("href") || "https://mmv-37f.pages.dev/";
+    const pwaUrl = installButton.getAttribute("href") || "https://mmv.redeemerdev.com";
     const installLabel = installButton.querySelector("[data-install-label]");
     const installLabelDefault = (installLabel && installLabel.textContent.trim()) || "Install on your device";
     let deferredPrompt = null;
